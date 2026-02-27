@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Course Details Management</h1>
+
+{% if message %}
+<div class="alert alert-warning">{{ message }}</div>
+{% endif %}
+
+<div class="card-clean mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="student_id">Enter Student ID</label>
+            <input class="form-control" type="text" id="student_id" name="student_id" value="{{ entered_id }}" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+    </form>
+</div>
+
+{% if student %}
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Student</h3>
+    <div class="row g-3">
+        <div class="col-md-4"><strong>ID:</strong> {{ student.user.username }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ student.roll_number }}</div>
+        <div class="col-md-4"><strong>Department:</strong> {{ student.department }}</div>
+    </div>
+</div>
+
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Courses of This Student</h3>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Course</th>
+                    <th>Credits</th>
+                    <th>Faculty</th>
+                    <th>Handout</th>
+                    <th>Syllabus</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in courses %}
+                <tr>
+                    <td>{{ c.course_code }}</td>
+                    <td>{{ c.course_name }}</td>
+                    <td>{{ c.credits }}</td>
+                    <td>{{ c.faculty_name }}</td>
+                    <td>{{ c.handout_details }}</td>
+                    <td>{{ c.syllabus }}</td>
+                    <td>
+                        <form method="post" onsubmit="return confirm('Delete this course?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="delete_course">
+                            <input type="hidden" name="student_id" value="{{ student.user.username }}">
+                            <input type="hidden" name="course_id" value="{{ c.id }}">
+                            <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card-clean">
+    <h3 class="mb-3">Add Course</h3>
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_course">
+        <input type="hidden" name="student_id" value="{{ student.user.username }}">
+        <div class="col-md-3">
+            <label class="form-label">Course Code</label>
+            <input class="form-control" type="text" name="course_code" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Course Name</label>
+            <input class="form-control" type="text" name="course_name" required>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Credits</label>
+            <input class="form-control" type="number" name="credits" min="1" max="6" value="3">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Faculty</label>
+            <input class="form-control" type="text" name="faculty_name" placeholder="5000">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Handout Details</label>
+            <input class="form-control" type="text" name="handout_details">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Syllabus</label>
+            <input class="form-control" type="text" name="syllabus">
+        </div>
+        <div class="col-12">
+            <button class="btn btn-success" type="submit">Add Course</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

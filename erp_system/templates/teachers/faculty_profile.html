@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Faculty Profile</h1>
+
+<div class="card-clean mb-4">
+    <h3 class="mb-3">My Profile</h3>
+    <div class="row g-3">
+        <div class="col-md-6"><strong>Name:</strong> {{ profile.name }}</div>
+        <div class="col-md-6"><strong>Employee ID:</strong> {{ profile.employee_id }}</div>
+        <div class="col-md-6"><strong>Department:</strong> {{ profile.department }}</div>
+        <div class="col-md-6"><strong>Designation:</strong> {{ profile.designation }}</div>
+        <div class="col-md-6"><strong>Qualification:</strong> {{ profile.qualification }}</div>
+        <div class="col-md-6"><strong>Specialization:</strong> {{ profile.specialization }}</div>
+        <div class="col-md-6"><strong>Experience:</strong> {{ profile.experience }}</div>
+        <div class="col-md-6"><strong>Joining Date:</strong> {{ profile.joining_date }}</div>
+        <div class="col-md-6"><strong>Employment Type:</strong> {{ profile.employment_type }}</div>
+        <div class="col-md-6"><strong>Email:</strong> {{ profile.email }}</div>
+        <div class="col-md-6"><strong>Phone:</strong> {{ profile.phone }}</div>
+        <div class="col-md-6"><strong>Alternate Phone:</strong> {{ profile.alt_phone }}</div>
+        <div class="col-md-6"><strong>Cabin:</strong> {{ profile.cabin }}</div>
+        <div class="col-md-6"><strong>Subject:</strong> {{ profile.subject }}</div>
+        <div class="col-md-6"><strong>Weekly Workload (hrs):</strong> {{ profile.workload_hours }}</div>
+        <div class="col-md-6"><strong>Research Publications:</strong> {{ profile.research_publications }}</div>
+        <div class="col-md-6"><strong>Patents:</strong> {{ profile.patents }}</div>
+        <div class="col-md-6"><strong>Projects Guided:</strong> {{ profile.projects_guided }}</div>
+        <div class="col-md-6"><strong>Mentor Section:</strong> {{ profile.mentor_section }}</div>
+        <div class="col-md-6"><strong>Subjects Handled:</strong> {{ profile.subjects_handled_count }}</div>
+        <div class="col-md-6"><strong>Attendance Marking:</strong> {{ profile.attendance_marking_status }}</div>
+        <div class="col-md-6"><strong>Last Profile Update:</strong> {{ profile.last_profile_update }}</div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Admin Teacher Info</h1>
+
+{% if message %}
+<div class="alert alert-info">{{ message }}</div>
+{% endif %}
+
+<div class="card-clean mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="teacher_id">Enter Faculty ID</label>
+            <input class="form-control" type="text" name="teacher_id" id="teacher_id" value="{{ entered_id }}" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+        <div class="col-md-3">
+            <a class="btn btn-outline-secondary w-100" href="?show_all=1">Display All Faculty</a>
+        </div>
+    </form>
+</div>
+
+{% if teacher %}
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Faculty Information</h3>
+    <div class="row g-3">
+        <div class="col-md-4"><strong>User ID:</strong> {{ teacher.user.id }}</div>
+        <div class="col-md-4"><strong>Joined:</strong> {{ teacher.user.date_joined }}</div>
+        <div class="col-md-4"><strong>Last Login:</strong> {{ teacher.user.last_login|default:"Never" }}</div>
+        <div class="col-md-4"><strong>Username:</strong> {{ teacher.user.username }}</div>
+        <div class="col-md-4"><strong>First Name:</strong> {{ teacher.user.first_name|default:"-" }}</div>
+        <div class="col-md-4"><strong>Last Name:</strong> {{ teacher.user.last_name|default:"-" }}</div>
+        <div class="col-md-4"><strong>Email:</strong> {{ teacher.user.email|default:"-" }}</div>
+        <div class="col-md-4"><strong>Subject:</strong> {{ teacher.subject }}</div>
+        <div class="col-md-4"><strong>Status:</strong> {% if teacher.user.is_active %}Active{% else %}Inactive{% endif %}</div>
+    </div>
+</div>
+
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Edit Faculty</h3>
+    {% if not can_edit %}
+    <div class="alert alert-secondary">Administrator role has read-only access.</div>
+    {% endif %}
+    {% if can_edit %}
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_teacher">
+        <input type="hidden" name="teacher_id" value="{{ teacher.user.username }}">
+        <div class="col-md-4">
+            <label class="form-label">Username</label>
+            <input class="form-control" type="text" name="username" value="{{ teacher.user.username }}" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" name="first_name" value="{{ teacher.user.first_name }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" name="last_name" value="{{ teacher.user.last_name }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" value="{{ teacher.user.email }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Subject</label>
+            <input class="form-control" type="text" name="subject" value="{{ teacher.subject }}" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Reset Password</label>
+            <input class="form-control" type="text" name="password" placeholder="Leave blank to keep old">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" name="is_active" id="teacher_active" {% if teacher.user.is_active %}checked{% endif %}>
+                <label class="form-check-label" for="teacher_active">Active</label>
+            </div>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-success" type="submit">Save Changes</button>
+    </form>
+            <form method="post" onsubmit="return confirm('Delete this faculty?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete_teacher">
+                <input type="hidden" name="teacher_id" value="{{ teacher.user.username }}">
+                <button class="btn btn-danger" type="submit">Delete Faculty</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if can_edit %}
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Add Faculty</h3>
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_teacher">
+        <div class="col-md-4">
+            <label class="form-label">Username / ID</label>
+            <input class="form-control" type="text" name="new_username" required>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" name="new_first_name">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" name="new_last_name">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="new_email">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Subject</label>
+            <input class="form-control" type="text" name="new_subject" value="General">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Password (optional)</label>
+            <input class="form-control" type="text" name="new_password" placeholder="Default: last 2 digits">
+        </div>
+        <div class="col-md-2 d-grid">
+            <button class="btn btn-primary mt-4" type="submit">Add</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+{% if show_all %}
+<div class="card-clean">
+    <h3 class="mb-3">All Faculty</h3>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in teachers %}
+                <tr>
+                    <td>{{ t.user.username }}</td>
+                    <td>{{ t.user.first_name }} {{ t.user.last_name }}</td>
+                    <td>{{ t.user.email }}</td>
+                    <td>{{ t.subject }}</td>
+                    <td>{% if t.user.is_active %}Active{% else %}Inactive{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

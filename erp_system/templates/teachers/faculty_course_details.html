@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Course Details</h1>
+
+<div class="card-clean">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Course Code</th>
+                    <th>Course</th>
+                    <th>Credits</th>
+                    <th>Faculty</th>
+                    <th>Handout Details</th>
+                    <th>Syllabus</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.code }}</td>
+                    <td>{{ row.course }}</td>
+                    <td>{{ row.credits }}</td>
+                    <td>{{ row.faculty }}</td>
+                    <td>{{ row.handout }}</td>
+                    <td>{{ row.syllabus }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

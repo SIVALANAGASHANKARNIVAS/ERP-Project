@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Admin Profile</h1>
+
+<div class="card-clean">
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Name:</strong> {{ profile.name }}</div>
+        <div class="col-md-4"><strong>Role:</strong> {{ profile.role }}</div>
+        <div class="col-md-4"><strong>Employee ID:</strong> {{ profile.employee_id }}</div>
+        <div class="col-md-4"><strong>Designation:</strong> {{ profile.designation }}</div>
+        <div class="col-md-4"><strong>Department:</strong> {{ profile.department }}</div>
+        <div class="col-md-4"><strong>Joining Date:</strong> {{ profile.joining_date }}</div>
+        <div class="col-md-4"><strong>Employee Type:</strong> {{ profile.employee_type }}</div>
+        <div class="col-md-4"><strong>Shift:</strong> {{ profile.shift }}</div>
+        <div class="col-md-4"><strong>Email:</strong> {{ profile.email }}</div>
+        <div class="col-md-4"><strong>Phone:</strong> {{ profile.phone }}</div>
+        <div class="col-md-4"><strong>Alternate Phone:</strong> {{ profile.alt_phone }}</div>
+        <div class="col-md-4"><strong>Office:</strong> {{ profile.office }}</div>
+        <div class="col-md-4"><strong>Supervisor:</strong> {{ profile.supervisor }}</div>
+        <div class="col-md-4"><strong>Experience:</strong> {{ profile.experience }}</div>
+        <div class="col-md-4"><strong>Permissions Scope:</strong> {{ profile.permissions_scope }}</div>
+        <div class="col-md-4"><strong>Records/Month:</strong> {{ profile.records_processed_monthly }}</div>
+        <div class="col-md-4"><strong>Tickets Closed:</strong> {{ profile.support_tickets_closed }}</div>
+        <div class="col-md-4"><strong>Uptime Responsibility:</strong> {{ profile.system_uptime_responsibility }}</div>
+        <div class="col-md-4"><strong>Last Security Review:</strong> {{ profile.last_security_review }}</div>
+        <div class="col-md-4"><strong>Last Profile Update:</strong> {{ profile.last_profile_update }}</div>
+    </div>
+</div>
+{% endblock %}

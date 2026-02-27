@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Hostel Information</h1>
+
+<div class="card-clean">
+    <h3 class="mb-3">Hostel Allocation Details</h3>
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Username:</strong> {{ row.username }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ row.roll_number }}</div>
+        <div class="col-md-4"><strong>Hostel:</strong> {{ row.hostel_name }}</div>
+        <div class="col-md-4"><strong>Block:</strong> {{ row.block }}</div>
+        <div class="col-md-4"><strong>Room:</strong> {{ row.room }}</div>
+        <div class="col-md-4"><strong>Bed Type:</strong> {{ row.bed_type }}</div>
+        <div class="col-md-4"><strong>Warden:</strong> {{ row.warden }}</div>
+    </div>
+</div>
+{% endblock %}

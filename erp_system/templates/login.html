@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ececef;
+            --card: #f8f8f9;
+            --ink: #1f2937;
+            --muted: #6b7280;
+            --line: #d4d7dc;
+            --brand: #1f6fe5;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: var(--bg);
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--ink);
+        }
+
+        .login-shell {
+            width: min(92vw, 460px);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 32px 28px 28px;
+            background: var(--card);
+            box-shadow: 0 1px 2px rgba(17, 24, 39, 0.06);
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .role-btn {
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid #9ca3af;
+            background: #fff;
+            color: #52525b;
+            font-size: 1.02rem;
+            transition: all 0.2s ease;
+        }
+
+        .role-btn.active {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        .form-label {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 42px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            padding: 8px 12px;
+            font-size: 1rem;
+            background: #fff;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #93c5fd;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 44px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            background: var(--brand);
+            color: #fff;
+            font-size: 1.12rem;
+            font-weight: 500;
+        }
+
+        .error-box {
+            border: 1px solid #fca5a5;
+            background: #fef2f2;
+            color: #991b1b;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-shell">
+        <h1 class="title">Educational ERP Login</h1>
+        <p class="subtitle">Select role and sign in</p>
+
+        {% if form.non_field_errors %}
+            <div class="error-box">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="role" id="id_role" value="{{ form.role.value|default:'student' }}">
+
+            <div class="role-grid">
+                <button type="button" class="role-btn active" data-role="student">Student</button>
+                <button type="button" class="role-btn" data-role="teacher">Faculty</button>
+                <button type="button" class="role-btn" data-role="admin">Admin</button>
+                <button type="button" class="role-btn" data-role="administrator">Administrator</button>
+            </div>
+
+            <div class="mb-3">
+                <label for="id_username" class="form-label">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    class="input-field"
+                    value="{{ form.username.value|default:'' }}"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="mb-3">
+                <label for="id_password" class="form-label">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    class="input-field"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">Sign In as Student</button>
+        </form>
+    </div>
+
+    <script>
+        const roleInput = document.getElementById("id_role");
+        const roleButtons = document.querySelectorAll(".role-btn");
+        const submitBtn = document.getElementById("submit-btn");
+        const roleLabels = {
+            student: "Student",
+            teacher: "Faculty",
+            admin: "Admin",
+            administrator: "Administrator"
+        };
+
+        function setRole(role) {
+            roleInput.value = role;
+            roleButtons.forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.role === role);
+            });
+            submitBtn.textContent = `Sign In as ${roleLabels[role]}`;
+        }
+
+        roleButtons.forEach((btn) => {
+            btn.addEventListener("click", () => setRole(btn.dataset.role));
+        });
+
+        setRole(roleInput.value || "student");
+    </script>
+</body>
+</html>

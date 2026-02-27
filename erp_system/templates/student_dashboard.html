@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Student Dashboard</h1>
+
+<div class="card-clean mb-4">
+    <h2 class="mb-1">Student Portal</h2>
+    <p class="text-muted mb-0">Select an option to continue.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'hostel_information' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Hostel Information</h3>
+                <p class="text-muted mb-0">View hostel details.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'cgpa_overview' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>CGPA</h3>
+                <p class="text-muted mb-0">View semester CGPA details.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'exam_session' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Exam Session</h3>
+                <p class="text-muted mb-0">Check exam schedule and halls.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'student_course_details' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Course Details</h3>
+                <p class="text-muted mb-0">View your registered CSE courses.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'fee_payments' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Fee Payments</h3>
+                <p class="text-muted mb-0">View fee payment records.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'student_timetable' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Timetable</h3>
+                <p class="text-muted mb-0">View weekly class timetable.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'attendance_list' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Attendance</h3>
+                <p class="text-muted mb-0">Check attendance summary.</p>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-4 col-md-6">
+        <a href="{% url 'grade_list' %}" class="text-decoration-none text-reset">
+            <div class="card-clean h-100">
+                <h3>Internals</h3>
+                <p class="text-muted mb-0">View internal marks.</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

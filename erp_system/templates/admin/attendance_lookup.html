@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Attendance Lookup</h1>
+
+{% if message %}
+<div class="alert alert-warning">{{ message }}</div>
+{% endif %}
+
+<div class="card-clean mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label" for="type">Select Type</label>
+            <select class="form-select" id="type" name="type">
+                <option value="student" {% if target_type == 'student' %}selected{% endif %}>Student</option>
+                <option value="faculty" {% if target_type == 'faculty' %}selected{% endif %}>Faculty</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="id">Enter ID</label>
+            <input class="form-control" type="text" name="id" id="id" value="{{ entered_id }}" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+    </form>
+</div>
+
+{% if rows %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-clean"><div class="text-muted">Present</div><div class="fs-2">{{ summary.present }}</div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-clean"><div class="text-muted">Absent</div><div class="fs-2">{{ summary.absent }}</div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-clean"><div class="text-muted">Percentage</div><div class="fs-2">{{ summary.percentage }}%</div></div>
+    </div>
+</div>
+
+<div class="card-clean">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Session</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.date }}</td>
+                    <td>{{ row.session }}</td>
+                    <td>{{ row.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

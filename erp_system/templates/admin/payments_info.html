@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Payments Information</h1>
+
+{% if message %}
+<div class="alert alert-warning">{{ message }}</div>
+{% endif %}
+
+<div class="card-clean mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="student_id">Enter Student ID</label>
+            <input class="form-control" type="text" name="student_id" id="student_id" value="{{ entered_id }}" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Load Payments</button>
+        </div>
+    </form>
+</div>
+
+{% if student %}
+<div class="card-clean">
+    <h3 class="mb-3">Payment Records: {{ student.user.username }}</h3>
+    <div class="table-responsive">
+        <table class="table table-striped mb-3">
+            <thead>
+                <tr>
+                    <th>Fee Head</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Due Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in payments %}
+                <tr>
+                    <td>{{ p.head }}</td>
+                    <td>Rs. {{ p.amount }}</td>
+                    <td>
+                        {% if p.status == "Paid" %}
+                        <span class="badge text-bg-success">Paid</span>
+                        {% else %}
+                        <span class="badge text-bg-warning">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ p.due }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div><strong>Total Paid:</strong> Rs. {{ total }}</div>
+</div>
+{% endif %}
+{% endblock %}

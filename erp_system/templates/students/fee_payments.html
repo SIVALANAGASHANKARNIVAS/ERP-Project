@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Fee Payments</h1>
+
+<div class="card-clean mb-3">
+    <div class="row g-3 mb-3">
+        <div class="col-md-4"><strong>Username:</strong> {{ row.username }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ row.roll_number }}</div>
+        <div class="col-md-4"><strong>Total Paid:</strong> Rs. {{ row.total_paid }}</div>
+    </div>
+    <div class="row g-3">
+        {% for item in row.items %}
+        <div class="col-lg-6">
+            <div class="border rounded p-3 h-100">
+                <div><strong>Fee Head:</strong> {{ item.head }}</div>
+                <div><strong>Amount:</strong> Rs. {{ item.amount }}</div>
+                <div><strong>Due Date:</strong> {{ item.due_date }}</div>
+                <div>
+                    <strong>Status:</strong>
+                    {% if item.status == 'Paid' %}
+                    <span class="badge text-bg-success">Paid</span>
+                    {% else %}
+                    <span class="badge text-bg-warning">Pending</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

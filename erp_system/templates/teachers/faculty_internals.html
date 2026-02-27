@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Internals</h1>
+
+<div class="card-clean mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label for="student_id" class="form-label">Enter Student ID</label>
+            <input type="text" name="student_id" id="student_id" class="form-control" value="{{ entered_id }}" required>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Load</button>
+        </div>
+    </form>
+</div>
+
+{% if entered_id and not student %}
+<div class="alert alert-warning">No student found for ID: {{ entered_id }}</div>
+{% endif %}
+
+{% if student %}
+<div class="card-clean">
+    <h3 class="mb-3">Internal Marks: {{ student.user.username }}</h3>
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="student_id" value="{{ student.user.username }}">
+        <input type="hidden" name="action" value="save">
+        <div class="table-responsive">
+            <table class="table table-striped mb-3">
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Marks</th>
+                        <th>Edit Option</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for grade in grades %}
+                    <tr>
+                        <td>{{ grade.subject }}</td>
+                        <td>{{ grade.marks }}</td>
+                        <td>
+                            <input
+                                type="number"
+                                min="0"
+                                max="100"
+                                name="marks_{{ grade.id }}"
+                                value="{{ grade.marks }}"
+                                class="form-control"
+                                style="max-width: 140px;"
+                            >
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <button type="submit" class="btn btn-success">Save Changes</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Teacher Dashboard</h1>
+
+<div class="card-clean mb-4">
+    <h2 class="mb-1">Welcome, {{ request.user.username }}</h2>
+    <p class="text-muted mb-0">Role: Teacher</p>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-sm-6">
+        <div class="card-clean">
+            <div class="text-muted">Total Students</div>
+            <div class="fs-1 fw-semibold">{{ students|length }}</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="card-clean">
+            <div class="text-muted">Assigned Classes</div>
+            <div class="fs-1 fw-semibold">{{ timetable|length }}</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-sm-4">
+        <div class="card-clean">
+            <div class="text-muted">Attended</div>
+            <div class="fs-1 fw-semibold">{{ attended_count }}</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-sm-4">
+        <div class="card-clean">
+            <div class="text-muted">Absent</div>
+            <div class="fs-1 fw-semibold">{{ absent_count }}</div>
+        </div>
+    </div>
+    <div class="col-lg-2 col-sm-4">
+        <div class="card-clean">
+            <div class="text-muted">Attendance %</div>
+            <div class="fs-1 fw-semibold">{{ attendance_percent }}%</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-clean">
+    <h3 class="mb-3">Faculty Attendance (Latest 5)</h3>
+    <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Faculty</th>
+                    <th>Session</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>{{ request.user.username }}</td><td>Session 1</td><td>Feb. 27, 2026</td><td>Present</td></tr>
+                <tr><td>2</td><td>{{ request.user.username }}</td><td>Session 2</td><td>Feb. 26, 2026</td><td>Present</td></tr>
+                <tr><td>3</td><td>{{ request.user.username }}</td><td>Session 3</td><td>Feb. 25, 2026</td><td>Absent</td></tr>
+                <tr><td>4</td><td>{{ request.user.username }}</td><td>Session 4</td><td>Feb. 24, 2026</td><td>Present</td></tr>
+                <tr><td>5</td><td>{{ request.user.username }}</td><td>Session 5</td><td>Feb. 23, 2026</td><td>Absent</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

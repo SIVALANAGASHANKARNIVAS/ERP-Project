@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Grades</h2>
+
+<div class="card p-4">
+<table class="table table-bordered table-striped">
+<thead class="table-dark">
+<tr>
+<th>Student</th>
+<th>Subject</th>
+<th>Marks</th>
+</tr>
+</thead>
+<tbody>
+{% for g in grades %}
+<tr>
+<td>{{ g.student.user.username }}</td>
+<td>{{ g.subject }}</td>
+<td>{{ g.marks }}</td>
+</tr>
+{% empty %}
+<tr><td colspan="3">No Grades Found</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

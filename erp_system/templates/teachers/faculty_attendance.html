@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Faculty Attendance</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-clean">
+            <div class="text-muted">Attended Classes</div>
+            <div class="fs-1 fw-semibold">{{ present_total }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-clean">
+            <div class="text-muted">Absent Classes</div>
+            <div class="fs-1 fw-semibold">{{ absent_total }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-clean">
+            <div class="text-muted">Overall %</div>
+            <div class="fs-1 fw-semibold">{{ overall_percentage }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-clean">
+    <h3 class="mb-3">Latest 5 Class Records</h3>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Class No</th>
+                    <th>Date</th>
+                    <th>Attended</th>
+                    <th>Absent</th>
+                    <th>Percentage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in class_rows %}
+                <tr>
+                    <td>{{ row.class_no }}</td>
+                    <td>{{ row.date }}</td>
+                    <td>{{ row.attended }}</td>
+                    <td>{{ row.absent }}</td>
+                    <td>{{ row.percentage }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

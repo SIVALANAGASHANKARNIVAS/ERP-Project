@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Admin Student Info</h1>
+
+{% if message %}
+<div class="alert alert-info">{{ message }}</div>
+{% endif %}
+
+<div class="card-clean mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label" for="student_id">Enter Student ID</label>
+            <input class="form-control" type="text" name="student_id" id="student_id" value="{{ entered_id }}" required>
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+        <div class="col-md-3">
+            <a class="btn btn-outline-secondary w-100" href="?show_all=1">Display All Students</a>
+        </div>
+    </form>
+</div>
+
+{% if student %}
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Student Information</h3>
+    <div class="row g-3">
+        <div class="col-md-4"><strong>User ID:</strong> {{ student.user.id }}</div>
+        <div class="col-md-4"><strong>Joined:</strong> {{ student.user.date_joined }}</div>
+        <div class="col-md-4"><strong>Last Login:</strong> {{ student.user.last_login|default:"Never" }}</div>
+        <div class="col-md-4"><strong>Username:</strong> {{ student.user.username }}</div>
+        <div class="col-md-4"><strong>First Name:</strong> {{ student.user.first_name|default:"-" }}</div>
+        <div class="col-md-4"><strong>Last Name:</strong> {{ student.user.last_name|default:"-" }}</div>
+        <div class="col-md-4"><strong>Email:</strong> {{ student.user.email|default:"-" }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ student.roll_number }}</div>
+        <div class="col-md-4"><strong>Department:</strong> {{ student.department }}</div>
+        <div class="col-md-4"><strong>Year:</strong> {{ student.year }}</div>
+        <div class="col-md-4"><strong>Status:</strong> {% if student.user.is_active %}Active{% else %}Inactive{% endif %}</div>
+    </div>
+</div>
+
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Edit Student</h3>
+    {% if not can_edit %}
+    <div class="alert alert-secondary">Administrator role has read-only access.</div>
+    {% endif %}
+    {% if can_edit %}
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="update_student">
+        <input type="hidden" name="student_id" value="{{ student.user.username }}">
+        <div class="col-md-3">
+            <label class="form-label">Username</label>
+            <input class="form-control" type="text" name="username" value="{{ student.user.username }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" name="first_name" value="{{ student.user.first_name }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" name="last_name" value="{{ student.user.last_name }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" value="{{ student.user.email }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Roll Number</label>
+            <input class="form-control" type="text" name="roll_number" value="{{ student.roll_number }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Department</label>
+            <input class="form-control" type="text" name="department" value="{{ student.department }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Year</label>
+            <input class="form-control" type="number" min="1" max="5" name="year" value="{{ student.year }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Reset Password</label>
+            <input class="form-control" type="text" name="password" placeholder="Leave blank to keep old">
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" name="is_active" id="student_active" {% if student.user.is_active %}checked{% endif %}>
+                <label class="form-check-label" for="student_active">Active</label>
+            </div>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-success" type="submit">Save Changes</button>
+    </form>
+            <form method="post" onsubmit="return confirm('Delete this student?');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete_student">
+                <input type="hidden" name="student_id" value="{{ student.user.username }}">
+                <button class="btn btn-danger" type="submit">Delete Student</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endif %}
+
+{% if can_edit %}
+<div class="card-clean mb-4">
+    <h3 class="mb-3">Add Student</h3>
+    <form method="post" class="row g-3">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_student">
+        <div class="col-md-3">
+            <label class="form-label">Username / ID</label>
+            <input class="form-control" type="text" name="new_username" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" name="new_first_name">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" name="new_last_name">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="new_email">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Roll Number</label>
+            <input class="form-control" type="text" name="new_roll_number">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Department</label>
+            <input class="form-control" type="text" name="new_department" value="CSE">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Year</label>
+            <input class="form-control" type="number" min="1" max="5" name="new_year" value="2">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Password (optional)</label>
+            <input class="form-control" type="text" name="new_password" placeholder="Default: last 5 digits">
+        </div>
+        <div class="col-md-1 d-grid">
+            <button class="btn btn-primary mt-4" type="submit">Add</button>
+        </div>
+    </form>
+</div>
+{% endif %}
+
+{% if show_all %}
+<div class="card-clean">
+    <h3 class="mb-3">All Students</h3>
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Roll Number</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.user.username }}</td>
+                    <td>{{ s.user.first_name }} {{ s.user.last_name }}</td>
+                    <td>{{ s.user.email }}</td>
+                    <td>{{ s.roll_number }}</td>
+                    <td>{{ s.department }}</td>
+                    <td>{{ s.year }}</td>
+                    <td>{% if s.user.is_active %}Active{% else %}Inactive{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

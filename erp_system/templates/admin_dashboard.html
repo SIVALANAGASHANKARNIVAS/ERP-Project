@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-sm-6">
+        <div class="card-clean">
+            <div class="text-muted">Students</div>
+            <div class="fs-1 fw-semibold">{{ student_count }}</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="card-clean">
+            <div class="text-muted">Teachers</div>
+            <div class="fs-1 fw-semibold">{{ teacher_count }}</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="card-clean">
+            <div class="text-muted">Attendance Logs</div>
+            <div class="fs-1 fw-semibold">{{ attendance_count }}</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6">
+        <div class="card-clean">
+            <div class="text-muted">Grades Published</div>
+            <div class="fs-1 fw-semibold">{{ grade_count }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="card-clean">
+    <h3 class="mb-3">Quick Actions</h3>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="{% url 'admin_student_info' %}" class="btn btn-outline-secondary">Manage Students</a>
+        <a href="{% url 'admin_teacher_info' %}" class="btn btn-outline-secondary">Manage Teachers</a>
+        <a href="{% url 'admin_attendance_lookup' %}" class="btn btn-outline-secondary">Track Attendance</a>
+        <a href="{% url 'admin_payments_info' %}" class="btn btn-outline-secondary">Payments Info</a>
+    </div>
+</div>
+{% endblock %}

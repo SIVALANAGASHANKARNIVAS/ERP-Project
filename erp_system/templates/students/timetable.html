@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Academic Timetable</h1>
+
+<div class="row g-3 mb-4">
+    {% for course in courses %}
+    <div class="col-lg-4 col-md-6">
+        <div class="card-clean h-100 py-3">
+            <div class="text-muted">{{ course.code }}</div>
+            <div class="fw-semibold">{{ course.name }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card-clean">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    {% for p in periods %}
+                    <th>{{ p }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <th>{{ row.day }}</th>
+                    {% for item in row.periods %}
+                    <td style="min-width: 120px;">{{ item }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

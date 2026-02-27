@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-1">Administrator Dashboard</h1>
+<p class="text-muted mb-4">Institution-wide overview and configuration control.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-4">
+        <div class="card-clean">
+            <div class="text-muted">User Base</div>
+            <div class="fs-1 fw-semibold">{{ user_count }}</div>
+            <div class="text-muted">{{ student_count }} students and {{ teacher_count }} teachers</div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-clean">
+            <div class="text-muted">Academic Operations</div>
+            <div class="fs-1 fw-semibold">{{ academic_ops_count }}</div>
+            <div class="text-muted">Attendance and grading entries</div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card-clean">
+            <div class="text-muted">Timetables</div>
+            <div class="fs-1 fw-semibold">{{ timetable_count }}</div>
+            <div class="text-muted">Active schedule records</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card-clean h-100">
+            <h3 class="mb-3">System Health</h3>
+            <div class="fs-5">Database: Operational</div>
+            <div class="fs-5">Authentication: Active</div>
+            <div class="fs-5">Role Permissions: Enforced</div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card-clean h-100">
+            <h3 class="mb-3">Administrative Shortcuts</h3>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'timetable_list' %}" class="btn btn-outline-secondary">Review Timetables</a>
+                <a href="{% url 'admin_attendance_lookup' %}" class="btn btn-outline-secondary">Audit Attendance</a>
+                <a href="{% url 'admin_teacher_info' %}" class="btn btn-outline-secondary">Audit Faculty</a>
+                <a href="{% url 'admin_payments_info' %}" class="btn btn-outline-secondary">Payments Information</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">CGPA Overview</h1>
+
+<div class="card-clean mb-4">
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Username:</strong> {{ row.username }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ row.roll_number }}</div>
+        <div class="col-md-4"><strong>Overall CGPA:</strong> {{ row.overall_cgpa }}</div>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for subject, score in row.subject_scores.items %}
+    <div class="col-lg-4 col-md-6">
+        <div class="card-clean h-100">
+            <div class="text-muted">{{ subject }}</div>
+            <div class="fs-2 fw-semibold">{{ score }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

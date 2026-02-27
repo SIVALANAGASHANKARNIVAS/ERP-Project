@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Student Profile</h1>
+
+<div class="card-clean">
+    <h3 class="mb-3">Personal Information</h3>
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Name:</strong> {{ profile.name }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ profile.roll_number }}</div>
+        <div class="col-md-4"><strong>Registration No:</strong> {{ profile.registration_no }}</div>
+        <div class="col-md-4"><strong>Department:</strong> {{ profile.department }}</div>
+        <div class="col-md-4"><strong>Year:</strong> {{ profile.year }}</div>
+        <div class="col-md-4"><strong>Semester:</strong> {{ profile.semester }}</div>
+        <div class="col-md-4"><strong>Section:</strong> {{ profile.section }}</div>
+        <div class="col-md-4"><strong>Batch:</strong> {{ profile.batch }}</div>
+        <div class="col-md-4"><strong>Blood Group:</strong> {{ profile.blood_group }}</div>
+        <div class="col-md-4"><strong>Category:</strong> {{ profile.category }}</div>
+        <div class="col-md-4"><strong>Nationality:</strong> {{ profile.nationality }}</div>
+        <div class="col-md-4"><strong>Aadhaar Last 4:</strong> {{ profile.aadhaar_last4 }}</div>
+        <div class="col-md-4"><strong>Email:</strong> {{ profile.email }}</div>
+        <div class="col-md-4"><strong>Phone:</strong> {{ profile.phone }}</div>
+        <div class="col-md-4"><strong>Alternate Phone:</strong> {{ profile.alt_phone }}</div>
+        <div class="col-md-4"><strong>Mentor:</strong> {{ profile.mentor }}</div>
+        <div class="col-md-6"><strong>Guardian:</strong> {{ profile.guardian_name }}</div>
+        <div class="col-md-6"><strong>Guardian Phone:</strong> {{ profile.guardian_phone }}</div>
+        <div class="col-md-6"><strong>Address:</strong> {{ profile.address }}</div>
+        <div class="col-md-3"><strong>Current CGPA:</strong> {{ profile.current_cgpa }}</div>
+        <div class="col-md-3"><strong>Attendance %:</strong> {{ profile.attendance_percent }}</div>
+        <div class="col-md-3"><strong>Backlogs:</strong> {{ profile.backlogs }}</div>
+        <div class="col-md-3"><strong>Library Books:</strong> {{ profile.library_books_issued }}</div>
+        <div class="col-md-4"><strong>Hostel Fee:</strong> {{ profile.hostel_fee_status }}</div>
+        <div class="col-md-4"><strong>Scholarship:</strong> {{ profile.scholarship_status }}</div>
+        <div class="col-md-4"><strong>Transport Route:</strong> {{ profile.transport_route }}</div>
+        <div class="col-md-4"><strong>Last Profile Update:</strong> {{ profile.last_profile_update }}</div>
+    </div>
+</div>
+{% endblock %}

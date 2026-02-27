@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="mb-4">Exam Session Allocation</h1>
+
+<div class="card-clean">
+    <h3 class="mb-3">Exam Hall Ticket Details</h3>
+    <div class="row g-3">
+        <div class="col-md-4"><strong>Username:</strong> {{ row.username }}</div>
+        <div class="col-md-4"><strong>Roll Number:</strong> {{ row.roll_number }}</div>
+        <div class="col-md-4"><strong>Exam Date:</strong> {{ row.exam_date }}</div>
+        <div class="col-md-4"><strong>Session:</strong> {{ row.session }}</div>
+        <div class="col-md-4"><strong>Hall:</strong> {{ row.hall }}</div>
+        <div class="col-md-4"><strong>Room:</strong> {{ row.room }}</div>
+        <div class="col-md-4"><strong>Seat No:</strong> {{ row.seat_no }}</div>
+    </div>
+</div>
+{% endblock %}
